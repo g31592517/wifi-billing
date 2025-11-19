@@ -1,0 +1,78 @@
+{
+  "radius": {
+    "server": "127.0.0.1",
+    "authPort": 1812,
+    "acctPort": 1813,
+    "coaPort": 1700,
+    "secret": "testing123",
+    "timeout": 5000,
+    "retries": 3
+  },
+  "nas": {
+    "identifier": "mikrotik-sim-01",
+    "ipAddress": "192.168.1.1",
+    "portType": "Wireless-802.11",
+    "portId": "0"
+  },
+  "simulation": {
+    "interimInterval": 300,
+    "sessionDuration": 3600,
+    "dataRateKbps": 512,
+    "burstRateKbps": 1024,
+    "concurrentSessions": 10,
+    "delayBetweenRequests": 100
+  },
+  "testUsers": [
+    {
+      "username": "testuser",
+      "password": "test123",
+      "macAddress": "AA:BB:CC:DD:EE:01",
+      "expectedPackage": "hourly"
+    },
+    {
+      "username": "admin",
+      "password": "admin123",
+      "macAddress": "AA:BB:CC:DD:EE:02",
+      "expectedPackage": "admin"
+    },
+    {
+      "username": "invaliduser",
+      "password": "wrongpass",
+      "macAddress": "AA:BB:CC:DD:EE:03",
+      "expectedResult": "reject"
+    }
+  ],
+  "scenarios": {
+    "basicAuth": {
+      "enabled": true,
+      "description": "Test basic authentication flow"
+    },
+    "accounting": {
+      "enabled": true,
+      "description": "Test full accounting lifecycle"
+    },
+    "concurrency": {
+      "enabled": true,
+      "users": 50,
+      "description": "Test concurrent user authentication"
+    },
+    "coa": {
+      "enabled": true,
+      "description": "Test Change of Authorization"
+    },
+    "disconnect": {
+      "enabled": true,
+      "description": "Test Disconnect-Message handling"
+    },
+    "malformed": {
+      "enabled": true,
+      "description": "Test handling of malformed packets"
+    }
+  },
+  "reporting": {
+    "outputDir": "./tests/simulator/reports",
+    "logDir": "./tests/simulator/logs",
+    "format": ["json", "html"],
+    "verbose": true
+  }
+}
